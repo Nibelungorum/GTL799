@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.howxu.gtoex.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ToolItemRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

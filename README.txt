@@ -1,46 +1,16 @@
+GTO Extra (gtoex) — GregTech Odyssey 0.6.0-dev33
 
-Source installation information for modders
--------------------------------------------
-This code follows the Minecraft Forge installation methodology. It will apply
-some small patches to the vanilla MCP source code, giving you and it access 
-to some of the data and functions you need to build a successful mod.
+使用 Java 21、Gradle Wrapper 和 Forge 1.20.1-47.4.29。
+构建时从 dev33 的 mods 目录读取 GTCEu、GTOCore、AE2、LDLib 的原始发行 jar，
+由 ForgeGradle 映射为开发依赖，不复制到成品，不需要旧 GTL 的 libs。
 
-Note also that the patches are built against "un-renamed" MCP source code (aka
-SRG Names) - this means that you will not be able to read them directly against
-normal code.
+    ./gradlew -PgtoModsDir=/path/to/dev33/minecraft/mods check build
+    python3 scripts/verify-dev33.py build/libs/gtoex-1.1.3.jar
 
-Setup Process:
-==============================
+也可以设置 GTO_MODS_DIR。两者都未设置时默认使用本机 FreesmLauncher 的 dev33 实例。
+远程构建也需要预先提供这个目录；构建成功不表示已经在完整整合包内运行过。
 
-Step 1: Open your command-line and browse to the folder where you extracted the zip file.
-
-Step 2: You're left with a choice.
-If you prefer to use Eclipse:
-1. Run the following command: `./gradlew genEclipseRuns`
-2. Open Eclipse, Import > Existing Gradle Project > Select Folder 
-   or run `gradlew eclipse` to generate the project.
-
-If you prefer to use IntelliJ:
-1. Open IDEA, and import project.
-2. Select your build.gradle file and have it import.
-3. Run the following command: `./gradlew genIntellijRuns`
-4. Refresh the Gradle Project in IDEA if required.
-
-If at any point you are missing libraries in your IDE, or you've run into problems you can 
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-(this does not affect your code) and then start the process again.
-
-Mapping Names:
-=============================
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license, if you do not agree with it you can change your mapping names to other crowdsourced names in your 
-build.gradle. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/MinecraftForge/MCPConfig/blob/master/Mojang.md
-
-Additional Resources: 
-=========================
-Community Documentation: https://docs.minecraftforge.net/en/1.20.1/gettingstarted/
-LexManos' Install Video: https://youtu.be/8VEdtQLuLO0
-Forge Forums: https://forums.minecraftforge.net/
-Forge Discord: https://discord.minecraftforge.net/
+物品：
+- gtoex:neutronium_wrench：EV 金刚杵类型、中子素工具属性；保留扳手模型和工作台配方。
+- gtoex:infinite_circuit_cell：放入 ME 驱动器，给网络提供 0～32 号编程电路。
+  不接收写入，每号报告 Long.MAX_VALUE，提取不扣库存。可从创造栏或 /give 获取。
