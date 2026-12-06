@@ -14,3 +14,7 @@ GTO Extra (gtoex) — GregTech Odyssey 0.6.0-dev33
 - gtoex:neutronium_wrench：EV 金刚杵类型、中子素工具属性；保留扳手模型和工作台配方。
 - gtoex:infinite_circuit_cell：放入 ME 驱动器，给网络提供 0～32 号编程电路。
   不接收写入，每号报告 Long.MAX_VALUE，提取不扣库存。可从创造栏或 /give 获取。
+- gtoex:infinite_ae_cell：无限供应原 AE 物品白名单中已加载的物品。
+- gtoex:infinite_basic_fluid_cell：无限供应水和熔岩。两张盘对每个键均报告 Long.MAX_VALUE
+  （物品按件、流体按 mB），只接受同一白名单的写入。物品和驱动器图标沿用闪电科技。
+  与重新编译的 AE2LT 一起替换；不迁移原 ae2lt: ID。
